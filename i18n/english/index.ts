@@ -1,6 +1,6 @@
 const en = {
   site: {
-    area: "Banani, Dhaka",
+    area: "Miabazar, Cumilla",
   },
   nav: {
     main: "Main navigation",

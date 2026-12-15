@@ -5,11 +5,11 @@ export const site = {
   name: "Sanjoy Dental Care",
   doctor: "Dr. Sanjoy Paul",
   degree: "BDS (Bachelor of Dental Surgery)",
-  phone: "01715353165",
-  tel: "+8801715353165",
-  wa: "8801715353165",
-  area: "Banani, Dhaka",
-  address: ["Sanjoy Dental Care", "House 45, Road 12", "Banani, Dhaka-1213", "Bangladesh"],
+  phone: "01828761849",
+  tel: "+8801828761849",
+  wa: "8801828761849",
+  area: "Miabazar, Cumilla",
+  address: ["Sanjoy Dental Care", "Beside Tarkari Bazar", "Miabazar, Cumilla", "Bangladesh"],
   hours: [
     ["Saturday", "10 AM – 8 PM"],
     ["Sunday", "10 AM – 8 PM"],
@@ -21,7 +21,7 @@ export const site = {
   ] as string[][],
   experience: "10+",
   patients: "5000+",
-  mapSrc: "https://www.google.com/maps?q=banani+dhaka&output=embed",
+  mapSrc: "https://www.google.com/maps?q=Sanjoy+Dental+Care%2C+Tarkari+Bazar%2C+Miabazar%2C+Cumilla&output=embed",
   // Leave empty to hide the icon in the footer.
   social: { facebook: "", instagram: "" },
 };
