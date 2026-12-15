@@ -23,8 +23,8 @@ export default function Hero() {
       />
 
       <div className="wrap relative pb-14 pt-12 md:pt-20">
-        <div className="grid items-center gap-14 md:grid-cols-[1.15fr_1fr]">
-          <div>
+        <div className="grid items-center gap-8 md:grid-cols-[1.15fr_1fr] md:gap-x-14 md:gap-y-0">
+          <div className="order-1 md:col-start-1 md:row-start-1 md:order-none">
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-brand/20 bg-white px-3.5 py-1.5 text-sm font-semibold text-brand">
               <span className="h-2 w-2 rounded-full bg-brand" aria-hidden />
               {t.hero.eyebrow} {t.site.area}
@@ -39,20 +39,9 @@ export default function Hero() {
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-700">
               {t.hero.intro}
             </p>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <BookButton />
-              <a href={telLink} className="btn btn-line">
-                <FaPhoneAlt aria-hidden /> {site.phone}
-              </a>
-            </div>
-
-            <p className="mt-5 text-sm text-slate-600">
-              {t.hero.bookingNote}
-            </p>
           </div>
 
-          <figure className="relative mx-auto w-full max-w-sm pb-6 md:max-w-md">
+          <figure className="relative order-2 mx-auto w-full max-w-sm pb-6 md:col-start-2 md:row-span-2 md:row-start-1 md:order-none md:max-w-md">
             <div
               aria-hidden
               className="absolute -inset-3 -z-10 rounded-[2.25rem] border border-brand/25"
@@ -75,6 +64,19 @@ export default function Hero() {
               <span className="rounded-full bg-mist px-3 py-1 text-xs font-bold text-brand">BDS</span>
             </figcaption>
           </figure>
+
+          <div className="order-3 md:col-start-1 md:row-start-2 md:order-none">
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <BookButton />
+              <a href={telLink} className="btn btn-line">
+                <FaPhoneAlt aria-hidden /> {site.phone}
+              </a>
+            </div>
+
+            <p className="mt-5 text-sm text-slate-600">
+              {t.hero.bookingNote}
+            </p>
+          </div>
         </div>
 
         <dl className="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
