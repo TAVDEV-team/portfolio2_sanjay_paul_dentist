@@ -1,121 +1,84 @@
+"use client";
+import Image from "next/image";
 import Link from "next/link";
-import Services from "./Services";
+import { useMemo, useState } from "react";
+import { FaSearch, FaArrowRight } from "react-icons/fa";
+import { services, splitTitle, fromPrice } from "@/app/lib/servicesData";
+import BookButton from "./BookButton";
 
-const services = [
-  {
-    title: "Extraction",
-    slug: "extraction",
-    icon: "chip_extraction",
-    desc: "Safe removal of damaged or infected teeth under local anesthesia.",
-  },
-  {
-    title: "Scaling",
-    slug: "scaling",
-    icon: "cleaning_services",
-    desc: "Professional cleaning to remove plaque and tartar from teeth surfaces.",
-  },
-  {
-    title: "Polishing",
-    slug: "polishing",
-    icon: "auto_fix_high",
-    desc: "Teeth polishing treatment that improves shine and removes surface stains.",
-  },
-  {
-    title: "Removal Partial Denture",
-    slug: "removal_partial_denture",
-    icon: "dentistry",
-    desc: "Custom removable denture used to replace one or multiple missing teeth.",
-  },
-  {
-    title: "Filling",
-    slug: "filling",
-    icon: "ink_eraser",
-    desc: "Composite fillings used to restore cavities and prevent tooth decay.",
-  },
-  {
-    title: "Complete Denture",
-    slug: "complete_denture",
-    icon: "health_and_safety",
-    desc: "Full denture replacement designed for patients missing all teeth.",
-  },
-  {
-    title: "Root Canal Treatment",
-    slug: "root_canal_treatment",
-    icon: "pulse_alert",
-    desc: "Procedure to treat infected tooth pulp and save the natural tooth.",
-  },
-  {
-    title: "Crown",
-    slug: "crown",
-    icon: "brightness_5",
-    desc: "Dental cap placed over a damaged tooth to restore strength and shape.",
-  },
-  {
-    title: "Pulpotomy & Pulpectomy",
-    slug: "pulpotomy_pulpectomy",
-    icon: "child_care",
-    desc: "Root treatments for infected primary teeth commonly used in children.",
-  },
-  {
-    title: "Operculectomy",
-    slug: "operculectomy",
-    icon: "content_cut",
-    desc: "Minor surgical procedure to remove excess gum covering a tooth.",
-  },
-  {
-    title: "Grinding & Dressing",
-    slug: "grinding_dressing",
-    icon: "build_circle",
-    desc: "Grinding sharp tooth edges and applying medicated dressing for relief.",
-  },
-  {
-    title: "Midline Diastema Closure",
-    slug: "midline_diastema_closure",
-    icon: "align_center",
-    desc: "Cosmetic treatment to close gaps between front teeth.",
-  },
-];
 export default function ServicesGrid() {
+  const [q, setQ] = useState("");
+
+  const list = useMemo(() => {
+    const term = q.trim().toLowerCase();
+    if (!term) return services;
+    return services.filter((s) => `${s.title} ${s.desc}`.toLowerCase().includes(term));
+  }, [q]);
+
   return (
-    <section className="max-w-7xl mx-auto px-4 py-8">
-      <div className="mb-8">
-        <h2 className="text-2xl md:text-3xl font-bold text-black">
-          Our Treatment Services
-        </h2>
-        <h2 className="text-2xl md:text-3xl font-bold text-yellow-600">
-        __________
-        </h2>
-        {/* <p className="text-slate-600 mt-2">
-          Comprehensive oral healthcare tailored to your needs.
-        </p> */}
-        
+    <section className="wrap py-12 md:py-16">
+      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <h2 className="text-2xl font-bold text-ink md:text-3xl">Our Treatment Services</h2>
+          <p className="mt-1 text-sm text-slate-600" aria-live="polite">
+            Showing {list.length} of {services.length} treatments
+          </p>
+        </div>
+        <label className="relative block w-full md:w-80">
+          <span className="sr-only">Search services</span>
+          <FaSearch className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden />
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Search: root canal, দাঁত তোলা..."
+            className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-11 pr-4 text-sm text-ink placeholder:text-slate-400 focus:border-brand"
+          />
+        </label>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-        {services.map((service, index) => (
-          <div
-            key={index}
-            className="group p-8 rounded-xl border border-slate-200 bg-white hover:border-primary/50 transition"
-          >
-            <div className="w-14 h-14 bg-sky-100 rounded-xl flex items-center justify-center text-sky-600 mb-5">
-              <span className="material-symbols-outlined bg-sky-50">
-                {service.icon}
-              </span>
-            </div>
-
-            <h3 className="font-bold text-lg mb-2 text-gray-800">{service.title}</h3>
-
-            <p className="text-sm text-slate-500 leading-relaxed">
-              {service.desc}
-            </p>
-            <Link href={`/services/${service.slug}`}>
-            <p className="text-xl mt-4 text-sky-900 font-bold leading-relaxed">
-              Learn More....
-            </p>
-          </Link>
-          </div>
-        ))}
-      </div>
+      {list.length === 0 ? (
+        <div className="mt-8 rounded-2xl border border-dashed border-slate-300 p-10 text-center">
+          <p className="font-semibold text-ink">No treatment matches “{q}”.</p>
+          <p className="mb-5 mt-1 text-sm text-slate-600">Ask us directly and we will tell you if we can help.</p>
+          <BookButton label="Ask on WhatsApp" />
+        </div>
+      ) : (
+        <ul className="mt-8 space-y-3">
+          {list.map((s) => {
+            const { en, bn } = splitTitle(s.title);
+            const price = fromPrice(s);
+            return (
+              <li key={s.slug}>
+                <Link
+                  href={`/services/${s.slug}`}
+                  className="group grid grid-cols-[auto_1fr_auto] items-center gap-4 rounded-2xl border border-slate-200 bg-white p-3 transition hover:border-brand hover:shadow-md hover:shadow-ink/5 md:gap-6 md:p-4"
+                >
+                  <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-mist md:h-24 md:w-24">
+                    <Image src={s.img} alt="" fill sizes="96px" className="object-cover" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-lg font-bold text-ink group-hover:text-brand">
+                      {en} {bn && <span className="ml-1 text-base font-medium text-slate-500">{bn}</span>}
+                    </h3>
+                    <p className="mt-1 line-clamp-2 max-w-xl text-sm text-slate-600">{s.desc}</p>
+                  </div>
+                  <div className="flex items-center gap-4 pr-1 text-right">
+                    <p className="text-xs text-slate-500">
+                      {price ? (
+                        <>from<span className="block text-xl font-extrabold text-ink">৳ {price}</span></>
+                      ) : (
+                        <span className="text-sm font-semibold text-ink">On consultation</span>
+                      )}
+                    </p>
+                    <FaArrowRight className="hidden text-slate-300 transition group-hover:translate-x-1 group-hover:text-brand md:block" aria-hidden />
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </section>
-  )
+  );
 }

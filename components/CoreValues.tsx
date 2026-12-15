@@ -1,49 +1,28 @@
+import { FaUserMd, FaXRay, FaHeart } from "react-icons/fa";
+
+const values = [
+  { icon: FaUserMd, title: "Expert Care", text: "Personalized treatment plans backed by 10+ years of experience." },
+  { icon: FaXRay, title: "Advanced Technology", text: "Modern digital X-rays and diagnostic tools." },
+  { icon: FaHeart, title: "Patient Comfort", text: "A stress-free environment and gentle procedures." },
+];
+
 export default function CoreValues() {
   return (
-    <section className="py-16 px-4 bg-sky-50">
-
-      <div className="max-w-md mx-auto">
-
-        <h2 className="text-center text-2xl font-bold text-sky-900 mb-10">
-          Why Choose Us?
-        </h2>
-
-        <div className="grid gap-8">
-
-          <div className="flex flex-col items-center text-center p-6 bg-white rounded-2xl shadow-sm border">
-            <div className="w-14 h-14 bg-sky-100 text-sky-700 rounded-full flex items-center justify-center mb-4">
-              ⭐
+    <section className="bg-mist py-16 md:py-20">
+      <div className="wrap">
+        <h2 className="max-w-xl text-3xl font-bold text-ink md:text-4xl">Why Choose Us?</h2>
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {values.map(({ icon: Icon, title, text }) => (
+            <div key={title} className="rounded-2xl border border-transparent bg-white p-8 transition-colors hover:border-brand/30">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-mist text-brand">
+                <Icon className="h-5 w-5" aria-hidden />
+              </span>
+              <h3 className="mt-5 text-lg font-bold text-ink">{title}</h3>
+              <p className="mt-2 leading-relaxed text-slate-600">{text}</p>
             </div>
-            <h3 className="text-lg font-bold text-black">Expert Care</h3>
-            <p className="text-sm text-slate-600">
-              Personalized treatment plans backed by 10+ years experience.
-            </p>
-          </div>
-
-          <div className="flex flex-col items-center text-center p-6 bg-white rounded-2xl shadow-sm border ">
-            <div className="w-14 h-14 bg-sky-100 text-sky-700 rounded-full flex items-center justify-center mb-4">
-              ⚙️
-            </div>
-            <h3 className="text-lg font-bold text-black">Advanced Technology</h3>
-            <p className="text-sm text-slate-600">
-              Modern digital X-rays and diagnostic tools.
-            </p>
-          </div>
-
-          <div className="flex flex-col items-center text-center p-6 bg-white rounded-2xl shadow-sm border">
-            <div className="w-14 h-14 bg-sky-100 text-sky-700 rounded-full flex items-center justify-center mb-4">
-              ❤️
-            </div>
-            <h3 className="text-lg font-bold text-black">Patient Comfort</h3>
-            <p className="text-sm text-slate-600">
-              Stress-free environment and painless procedures.
-            </p>
-          </div>
-
+          ))}
         </div>
-
       </div>
-
     </section>
-  )
+  );
 }

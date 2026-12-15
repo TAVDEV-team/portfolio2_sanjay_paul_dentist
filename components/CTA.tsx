@@ -1,26 +1,25 @@
+import { FaPhoneAlt } from "react-icons/fa";
+import BookButton from "./BookButton";
+import { site, telLink } from "@/app/lib/siteConfig";
+
 export default function CTA() {
   return (
-    <section className="py-12 px-4 bg-sky-800 text-white text-center">
-
-      <div className="max-w-md mx-auto">
-
-        <h2 className="text-2xl font-bold mb-4">
-          Ready for a Healthier Smile?
-        </h2>
-
-        <p className="mb-8 text-sky-100">
-          Schedule your consultation with Dr. Zahir today.
-        </p>
-
-        <a
-          href="#"
-          className="inline-block w-full py-4 px-8 bg-amber-400 hover:bg-amber-500 text-sky-900 font-bold rounded-xl shadow-lg"
-        >
-          Book an Appointment
-        </a>
-
+    <section className="bg-white py-16">
+      <div className="wrap">
+        <div className="relative overflow-hidden rounded-3xl bg-ink px-6 py-12 text-center text-white md:px-12 md:py-16">
+          <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-brand/30 blur-3xl" />
+          <div className="relative mx-auto max-w-xl">
+            <h2 className="text-2xl font-bold md:text-4xl">Ready for a Healthier Smile?</h2>
+            <p className="mt-3 text-slate-300">Schedule your consultation with {site.doctor} today.</p>
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <BookButton label="Book an Appointment" />
+              <a href={telLink} className="btn border border-white/30 text-white hover:bg-white/10">
+                <FaPhoneAlt aria-hidden /> {site.phone}
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
-
     </section>
-  )
+  );
 }

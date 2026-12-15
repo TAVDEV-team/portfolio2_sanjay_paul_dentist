@@ -1,50 +1,67 @@
-import { services } from "../../lib/servicesData";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import BookButton from "@/components/BookButton";
+import { services, splitTitle } from "@/app/lib/servicesData";
 
-interface ServicePageProps {
-  params: { slug: string };
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return services.map((s) => ({ slug: s.slug }));
 }
 
-export default async function ServicePage({ params }: ServicePageProps) {
-  const { slug } = await params; // unwrap promise if needed
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const s = services.find((x) => x.slug === slug);
+  return { title: s ? splitTitle(s.title).en : "Service" };
+}
 
+export default async function ServicePage({ params }: Props) {
+  const { slug } = await params;
   const service = services.find((s) => s.slug === slug);
-
-  if (!service) return <div className="p-10 text-xl">Service not found</div>;
+  if (!service) notFound();
+  const { en, bn } = splitTitle(service.title);
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div
-        className="w-full h-[300px] bg-cover bg-center"
-        style={{ backgroundImage: `url(${service.img || ""})` }}
-      />
-      <div className="max-w-4xl mx-auto p-6">
-        <h1 className="text-3xl font-bold text-sky-900">{service.title}</h1>
-        <p className="text-blue-600 font-medium mt-1">Professional Oral Care</p>
+    <main>
+      <Navbar />
+      <div className="wrap py-8 md:py-12">
+        <Link href="/services" className="text-sm font-semibold text-brand hover:underline">All services</Link>
 
-        <div className="mt-6 p-5 rounded-xl border bg-blue-50">
-          <p className="text-sm uppercase text-gray-500 mb-2">Prices</p>
-          <div className="space-y-1">
-            {service.prices.map((p, idx) => (
-              <p key={idx} className="text-lg font-bold text-blue-600">
-                {p.name}: {typeof p.price === "number" ? `৳ ${p.price}` : p.price}
-              </p>
-            ))}
+        <div className="mt-4 grid gap-8 md:grid-cols-[1.2fr_1fr] md:gap-12">
+          <div>
+            <h1 className="text-3xl font-extrabold text-ink md:text-5xl">{en}</h1>
+            {bn && <p className="mt-1 text-xl text-slate-500">{bn}</p>}
+            {service.duration && <p className="mt-4 text-slate-700">Typical duration: <strong className="text-ink">{service.duration}</strong></p>}
+
+            <h2 className="mt-8 text-xl font-bold text-ink">About the service</h2>
+            <div className="mt-3 max-w-prose space-y-3 leading-relaxed text-slate-700">
+              {service.desc1 && <p>{service.desc1}</p>}
+              {service.desc2 && <p>{service.desc2}</p>}
+            </div>
+          </div>
+
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-mist">
+            <Image src={service.img} alt={en} fill priority sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
           </div>
         </div>
 
-        {service.duration && (
-          <div className="mt-4 p-5 rounded-xl border bg-blue-50">
-            <p className="text-sm uppercase text-gray-500">Duration</p>
-            <p className="text-2xl font-bold text-blue-700">{service.duration}</p>
-          </div>
-        )}
+        <h2 className="mt-12 text-xl font-bold text-ink">Prices</h2>
+        <ul className="mt-3 divide-y divide-slate-200 border-y border-slate-200">
+          {service.prices.map((p) => (
+            <li key={p.name} className="flex items-center justify-between gap-4 py-4">
+              <span className="text-slate-700">{p.name}</span>
+              <span className="whitespace-nowrap text-lg font-bold text-ink">{typeof p.price === "number" ? `৳ ${p.price}` : p.price}</span>
+            </li>
+          ))}
+        </ul>
 
-        <div className="mt-8">
-          <h2 className="text-xl font-bold mb-3 text-sky-900">About the Service</h2>
-          {service.desc1 && <p className="text-gray-600 mb-3">{service.desc1}</p>}
-          {service.desc2 && <p className="text-gray-600">{service.desc2}</p>}
-        </div>
+        {/* <div className="mt-8"><BookButton service={en} label={`Book ${en} on WhatsApp`} /></div> */}
       </div>
-    </div>
+      <Footer />
+    </main>
   );
 }

@@ -44,7 +44,7 @@ export const services = [
     slug: "removal_partial_denture",
     title: "Removable Partial Denture",
     icon: "dentistry",
-    img: "denture.jpg",
+    img: "/denture.jpg",
     desc: "Custom removable denture used to replace one or multiple missing teeth.",
     duration: "Varies",
     desc1: "Partial dentures replace missing teeth for better chewing and smile.",
@@ -176,3 +176,18 @@ export const services = [
     prices: [{ name: "Pair Gap", price: "Discuss" }],
   },
 ];
+export type Service = (typeof services)[number];
+
+/** "Extraction (দাঁত তোলা)" -> { en: "Extraction", bn: "দাঁত তোলা" } */
+export function splitTitle(title: string) {
+  const m = title.match(/^(.*?)\s*\((.*)\)$/);
+  return m ? { en: m[1], bn: m[2] } : { en: title, bn: "" };
+}
+
+/** Lowest numeric price of a service, or null if all are "Discuss" etc. */
+export function fromPrice(s: Service): number | null {
+  const nums = s.prices
+    .map((p) => (typeof p.price === "number" ? p.price : parseInt(String(p.price), 10)))
+    .filter((n) => !Number.isNaN(n));
+  return nums.length ? Math.min(...nums) : null;
+}

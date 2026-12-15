@@ -1,91 +1,49 @@
+import { FaGraduationCap, FaBriefcaseMedical, FaTooth, FaMapMarkerAlt } from "react-icons/fa";
+import { site } from "@/app/lib/siteConfig";
+
+const details = [
+  { icon: FaGraduationCap, label: "Qualification", value: site.degree },
+  { icon: FaBriefcaseMedical, label: "Experience", value: `${site.experience} years of clinical experience` },
+  { icon: FaTooth, label: "Specialties", value: "Root Canal, Tooth Extraction, Dental Cleaning" },
+  { icon: FaMapMarkerAlt, label: "Chamber", value: site.area },
+];
+
 export default function Biography() {
   return (
-    <section className="py-20 px-6 bg-white">
-
-      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-
-        {/* LEFT SIDE — JOURNEY */}
+    <section className="bg-white py-16 md:py-24">
+      <div className="wrap grid items-start gap-12 md:grid-cols-[1.2fr_1fr] md:gap-16">
         <div>
-
-          <div className="flex items-center gap-2 mb-4 text-sky-600 font-bold uppercase tracking-wider text-sm">
-            <div className="h-1 w-8 bg-sky-600"></div>
-            <span>His Journey</span>
+          <h2 className="text-3xl font-bold text-ink md:text-4xl">Dedicated to Better Dental Health</h2>
+          <p className="mt-6 max-w-prose text-xl leading-relaxed text-ink">
+            {site.doctor} has been providing trusted dental treatment for patients across Bangladesh for more than a decade.
+          </p>
+          <div className="mt-5 max-w-prose space-y-4 leading-relaxed text-slate-700">
+            <p>His mission is to provide modern dental care that is safe, comfortable, and affordable for every patient.</p>
+            <p>Through continuous learning and modern equipment, he ensures that patients receive the best treatment for long-term oral health.</p>
           </div>
-
-          <h2 className="text-3xl font-bold text-slate-900 mb-6">
-            Dedicated to Better Dental Health
-          </h2>
-
-          <div className="space-y-5 text-slate-600 leading-relaxed">
-
-            <p>
-              Dr. Sanjoy Paul has been providing trusted dental treatment
-              for patients across Bangladesh for more than a decade.
-            </p>
-
-            <p>
-              His mission is to provide modern dental care that is safe,
-              comfortable, and affordable for every patient.
-            </p>
-
-            <p>
-              Through continuous learning and modern equipment,
-              he ensures that patients receive the best treatment
-              for long-term oral health.
-            </p>
-
-            <p className="font-semibold text-sky-700">
-              “Healthy smiles build confidence and improve lives.”
-            </p>
-
-          </div>
-
+          <blockquote className="mt-10 border-l-4 border-gold pl-5 text-xl font-semibold leading-snug text-ink">
+            “Healthy smiles build confidence and improve lives.”
+            <footer className="mt-2 text-sm font-medium text-slate-500">{site.doctor}</footer>
+          </blockquote>
         </div>
 
-
-        {/* RIGHT SIDE — PROFESSIONAL DETAILS */}
-        <div className="bg-sky-50 p-8 rounded-2xl shadow-sm">
-
-          <h3 className="text-xl font-bold text-slate-900 mb-6">
-            Professional Details
-          </h3>
-
-          <div className="space-y-6">
-
-            <div>
-              <p className="text-sm text-gray-500">Qualification</p>
-              <p className="font-semibold text-slate-800">
-                BDS (Bachelor of Dental Surgery)
-              </p>
-            </div>
-
-            <div>
-              <p className="text-sm text-gray-500">Experience</p>
-              <p className="font-semibold text-slate-800">
-                10+ Years Clinical Experience
-              </p>
-            </div>
-
-            <div>
-              <p className="text-sm text-gray-500">Specialties</p>
-              <p className="font-semibold text-slate-800">
-                Root Canal • Tooth Extraction • Dental Cleaning
-              </p>
-            </div>
-
-            <div>
-              <p className="text-sm text-gray-500">Patients Treated</p>
-              <p className="font-semibold text-slate-800">
-                5000+ Happy Patients
-              </p>
-            </div>
-
-          </div>
-
+        <div className="rounded-3xl bg-mist p-7 md:p-8">
+          <h3 className="text-xl font-bold text-ink">Professional Details</h3>
+          <dl className="mt-6 space-y-5">
+            {details.map(({ icon: Icon, label, value }) => (
+              <div key={label} className="flex gap-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-brand">
+                  <Icon aria-hidden />
+                </span>
+                <div>
+                  <dt className="text-sm text-slate-600">{label}</dt>
+                  <dd className="font-semibold text-ink">{value}</dd>
+                </div>
+              </div>
+            ))}
+          </dl>
         </div>
-
       </div>
-
     </section>
-  )
+  );
 }

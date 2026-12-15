@@ -59,7 +59,7 @@ export default async function ServicePage({ params }: Props) {
           ))}
         </ul>
 
-        <div className="mt-8"><BookButton service={en} label={`Book ${en} on WhatsApp`} /></div>
+        {/* <div className="mt-8"><BookButton service={en} label={`Book ${en} on WhatsApp`} /></div> */}
       </div>
       <Footer />
     </main>

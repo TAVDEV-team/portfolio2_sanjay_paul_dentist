@@ -1,48 +1,52 @@
-"use client";
+import { FaWhatsapp, FaTooth, FaRegCreditCard } from "react-icons/fa";
+// import BookButton from "./BookButton";
 
-const testimonials = [
+const steps = [
   {
-    name: "Mr. Rahman",
-    role: "Dhaka Resident",
-    feedback: "The best dental experience I've ever had in Dhaka. The staff is professional and the facility is spotless. My implant surgery was painless!",
+    icon: FaWhatsapp,
+    title: "Send a WhatsApp message",
+    text: "Tap the button. A booking message is already written. Add your name and preferred day, then send.",
   },
   {
-    name: "Nadia Islam",
-    role: "Marketing Executive",
-    feedback: "Finally found a dentist who takes the time to explain everything. My teeth whitening results are amazing. Highly recommend SmileBright.",
+    icon: FaTooth,
+    title: "Visit the chamber",
+    text: "We confirm your serial on WhatsApp. Come at your time, and the doctor examines your teeth first.",
   },
   {
-    name: "Afzal Hossain",
-    role: "Parent",
-    feedback: "They are excellent with kids! My 6-year-old was actually excited for her checkup. The pediatric care here is top-notch.",
+    icon: FaRegCreditCard,
+    title: "Know the cost before treatment",
+    text: "Our prices are listed on every service page, so there are no surprises at the end of your visit.",
   },
 ];
 
-export default function Testimonials() {
+export default function HowItWorks() {
   return (
-    <section className="py-20 bg-clinical-blue">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl font-bold text-slate-900 mb-4">What Our Patients Say</h2>
-          <p className="text-slate-600">The trust of our patients is our greatest achievement.</p>
+    <section className="bg-white py-16 md:py-20">
+      <div className="wrap">
+        <div className="max-w-xl">
+          <h2 className="text-3xl font-bold text-ink md:text-4xl">How Your Visit Works</h2>
+          <p className="mt-3 text-slate-600">Three simple steps from message to treatment.</p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {testimonials.map((t, i) => (
-            <div key={i} className="bg-white p-8 rounded-2xl shadow-sm">
-              <div className="flex gap-1 text-amber-400 mb-4">
-                {Array(5).fill("★").map((star, idx) => <span key={idx}>{star}</span>)}
+        <ol className="mt-10 grid gap-6 md:grid-cols-3">
+          {steps.map(({ icon: Icon, title, text }, i) => (
+            <li key={title} className="rounded-2xl border border-slate-200 p-7">
+              <div className="flex items-center justify-between">
+                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-mist text-brand">
+                  <Icon className="h-5 w-5" aria-hidden />
+                </span>
+                <span className="text-3xl font-extrabold text-slate-200" aria-hidden>
+                  0{i + 1}
+                </span>
               </div>
-              <p className="text-slate-600 italic mb-6">"{t.feedback}"</p>
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 bg-slate-200 rounded-full"></div>
-                <div>
-                  <p className="font-bold text-slate-900">{t.name}</p>
-                  <p className="text-xs text-slate-400 uppercase tracking-widest">{t.role}</p>
-                </div>
-              </div>
-            </div>
+              <h3 className="mt-5 text-lg font-bold text-ink">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{text}</p>
+            </li>
           ))}
+        </ol>
+
+        <div className="mt-10">
+          {/* <BookButton /> */}
         </div>
       </div>
     </section>

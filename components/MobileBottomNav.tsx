@@ -1,26 +1,15 @@
+import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
+import { telLink, waLink } from "@/app/lib/siteConfig";
+
 export default function MobileBottomNav() {
   return (
-    <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around p-3">
-
-      <a className="flex flex-col items-center text-slate-400">
-        <span className="material-symbols-outlined">home</span>
-        <span className="text-[10px]">Home</span>
+    <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-slate-200 bg-white p-2 md:hidden">
+      <a href={telLink} className="btn btn-line !py-3">
+        <FaPhoneAlt aria-hidden /> Call
       </a>
-
-      <a className="flex flex-col items-center text-primary">
-        <span className="material-symbols-outlined">
-          medical_services
-        </span>
-        <span className="text-[10px]">Services</span>
+      <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-gold !py-3">
+        <FaWhatsapp className="h-5 w-5" aria-hidden /> Book serial
       </a>
-
-      <a className="flex flex-col items-center text-slate-400">
-        <span className="material-symbols-outlined">
-          calendar_month
-        </span>
-        <span className="text-[10px]">Book</span>
-      </a>
-
     </div>
-  )
+  );
 }
