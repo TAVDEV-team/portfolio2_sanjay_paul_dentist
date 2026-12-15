@@ -1,3 +1,5 @@
+import { dictionaries, type Language } from "@/i18n/config";
+
 // Single source of truth for clinic details. Edit here, every page updates.
 export const site = {
   name: "Sanjoy Dental Care",
@@ -27,9 +29,10 @@ export const site = {
 export const telLink = `tel:${site.tel}`;
 
 /** WhatsApp link with a ready-made booking message. */
-export function waLink(service?: string) {
+export function waLink(service?: string, language: Language = "bn") {
+  const message = dictionaries[language].whatsapp;
   const text =
-    `আসসালামু আলাইকুম ডাক্তার সাহেব, আমি সিরিয়াল বুক করতে চাই।\n\n` +
-    `নাম: \nসেবা: ${service ?? ""}\nপছন্দের দিন ও সময়: `;
+    `${message.greeting}\n\n` +
+    `${message.name}: \n${message.service}: ${service ?? ""}\n${message.preferredTime}: `;
   return `https://wa.me/${site.wa}?text=${encodeURIComponent(text)}`;
 }

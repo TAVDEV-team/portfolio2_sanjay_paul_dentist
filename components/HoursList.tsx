@@ -1,16 +1,12 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
-export default function HoursList({ hours }: { hours: string[][] }) {
-  const [today, setToday] = useState<string | null>(null);
-
-  useEffect(() => {
-    setToday(new Date().toLocaleDateString("en-US", { weekday: "long", timeZone: "Asia/Dhaka" }));
-  }, []);
+export default function HoursList({ hours, today }: { hours: string[][]; today: string }) {
+  const { dictionary: t } = useLanguage();
 
   return (
     <ul className="mt-4 text-slate-700">
-      {hours.map(([day, time]) => {
+      {hours.map(([day, time], index) => {
         const isToday = day === today;
         return (
           <li
@@ -18,10 +14,10 @@ export default function HoursList({ hours }: { hours: string[][] }) {
             className={`flex items-center justify-between rounded-lg px-3 py-2.5 ${isToday ? "bg-mist font-bold text-ink" : ""}`}
           >
             <span className="flex items-center gap-2">
-              {day}
-              {isToday && <span className="rounded-full bg-brand px-2 py-0.5 text-[11px] font-bold text-white">Today</span>}
+              {t.hours.days[index] ?? day}
+              {isToday && <span className="rounded-full bg-brand px-2 py-0.5 text-[11px] font-bold text-white">{t.hours.today}</span>}
             </span>
-            <span className={isToday ? "text-ink" : "font-medium text-ink"}>{time}</span>
+            <span className={isToday ? "text-ink" : "font-medium text-ink"}>{t.hours.times[index] ?? time}</span>
           </li>
         );
       })}

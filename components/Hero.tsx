@@ -1,17 +1,20 @@
+"use client";
 import Image from "next/image";
 import { FaPhoneAlt, FaMapMarkerAlt, FaClock, FaUserMd, FaSmile } from "react-icons/fa";
 import heroImg from "../public/sanjoy2.jpg";
 import BookButton from "./BookButton";
 import { site, telLink } from "@/app/lib/siteConfig";
-
-const facts = [
-  { icon: FaUserMd, label: "Experience", value: `${site.experience} years` },
-  { icon: FaSmile, label: "Happy patients", value: site.patients },
-  { icon: FaClock, label: "Open", value: "Sat–Thu 10 AM – 8 PM" },
-  { icon: FaMapMarkerAlt, label: "Location", value: site.area },
-];
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 export default function Hero() {
+  const { dictionary: t } = useLanguage();
+  const facts = [
+    { icon: FaUserMd, label: t.hero.facts.experience, value: `${site.experience} ${t.hero.facts.years}` },
+    { icon: FaSmile, label: t.hero.facts.patients, value: site.patients },
+    { icon: FaClock, label: t.hero.facts.open, value: t.hero.facts.openHours },
+    { icon: FaMapMarkerAlt, label: t.hero.facts.location, value: t.site.area },
+  ];
+
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-mist to-white" id="hero">
       <div
@@ -24,17 +27,17 @@ export default function Hero() {
           <div>
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-brand/20 bg-white px-3.5 py-1.5 text-sm font-semibold text-brand">
               <span className="h-2 w-2 rounded-full bg-brand" aria-hidden />
-              Dental care in {site.area}
+              {t.hero.eyebrow} {t.site.area}
             </p>
 
             <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-ink md:text-6xl">
-              Your <span className="text-brand">Smile</span>,
+              {t.hero.titleStart} <span className="text-brand">{t.hero.titleHighlight}</span>,
               <br />
-              Our Priority
+              {t.hero.titleEnd}
             </h1>
 
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-700">
-              Experience world-class dental treatments with the latest technology and a compassionate team dedicated to your oral health.
+              {t.hero.intro}
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -45,7 +48,7 @@ export default function Hero() {
             </div>
 
             <p className="mt-5 text-sm text-slate-600">
-              সিরিয়াল বুক করতে WhatsApp-এ মেসেজ করুন, আমরা নিশ্চিত করে জানাব।
+              {t.hero.bookingNote}
             </p>
           </div>
 

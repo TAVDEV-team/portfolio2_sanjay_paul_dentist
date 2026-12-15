@@ -15,3 +15,7 @@ export type Language = keyof typeof dictionaries;
 
 export const defaultLanguage: Language = "bn";
 
+export function isLanguage(value: string | undefined): value is Language {
+  return value === "bn" || value === "en";
+}
+

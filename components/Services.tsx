@@ -1,11 +1,14 @@
+"use client";
 import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa";
 import BookButton from "./BookButton";
-import { services, splitTitle, fromPrice } from "@/app/lib/servicesData";
+import { services, fromPrice } from "@/app/lib/servicesData";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 const featured = ["root_canal_treatment", "extraction", "scaling", "filling", "crown", "complete_denture"];
 
 export default function Services() {
+  const { dictionary: t } = useLanguage();
   const list = featured.map((s) => services.find((x) => x.slug === s)!).filter(Boolean);
 
   return (
@@ -14,24 +17,24 @@ export default function Services() {
         <div className="mb-10 flex flex-col justify-between gap-6 md:mb-12 md:flex-row md:items-end">
           <div className="max-w-xl">
             <h2 className="text-3xl font-extrabold tracking-tight text-ink md:text-4xl">
-              Comprehensive Dental Services
+              {t.services.heading}
             </h2>
             <p className="mt-4 leading-relaxed text-slate-600">
-              From routine checkups to complex aesthetic procedures, we provide a wide range of services to keep your smile bright and healthy. Prices are listed openly.
+              {t.services.intro}
             </p>
           </div>
           <Link
             href="/services"
             className="group inline-flex items-center gap-2 font-semibold text-brand"
           >
-            All services and prices
+            {t.services.allServices}
             <FaArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden />
           </Link>
         </div>
 
         <ul className="overflow-hidden rounded-2xl border border-slate-200">
           {list.map((s, i) => {
-            const { en, bn } = splitTitle(s.title);
+            const text = t.catalog[s.slug as keyof typeof t.catalog];
             const price = fromPrice(s);
             return (
               <li key={s.slug} className="border-b border-slate-200 last:border-b-0">
@@ -45,22 +48,21 @@ export default function Services() {
 
                   <div className="min-w-0">
                     <h3 className="text-lg font-bold text-ink transition-colors group-hover:text-brand">
-                      {en}
+                      {text.title}
                     </h3>
-                    {bn && <p className="text-sm font-medium text-brand/80">{bn}</p>}
                     <p className="mt-1.5 line-clamp-2 max-w-xl text-sm leading-relaxed text-slate-600">
-                      {s.desc}
+                      {text.description}
                     </p>
                   </div>
 
                   <div className="text-right">
                     {price ? (
                       <>
-                        <p className="text-xs text-slate-500">Starting from</p>
+                        <p className="text-xs text-slate-500">{t.services.startingFrom}</p>
                         <p className="text-xl font-extrabold tabular-nums text-ink">৳ {price}</p>
                       </>
                     ) : (
-                      <p className="text-sm font-semibold text-ink">Price on consultation</p>
+                      <p className="text-sm font-semibold text-ink">{t.services.consultationPrice}</p>
                     )}
                   </div>
 
@@ -76,8 +78,8 @@ export default function Services() {
 
         <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl bg-mist px-6 py-6 sm:flex-row sm:items-center md:px-8">
           <div>
-            <p className="font-bold text-ink">Not sure which treatment you need?</p>
-            <p className="text-sm text-slate-600">Message us your problem and we will guide you.</p>
+            <p className="font-bold text-ink">{t.services.unsure}</p>
+            <p className="text-sm text-slate-600">{t.services.messageForGuidance}</p>
           </div>
           <BookButton />
         </div>

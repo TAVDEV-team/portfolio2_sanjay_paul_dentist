@@ -3,6 +3,7 @@
 import {
   createContext,
   useContext,
+  useEffect,
   useState,
   type ReactNode,
 } from "react";
@@ -28,12 +29,14 @@ export default function LanguageProvider({
 }: LanguageProviderProps) {
   const [language, setLanguage] = useState<Language>(initialLanguage);
 
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   const changeLanguage = (nextLanguage: Language) => {
-  setLanguage(nextLanguage);
-
-  document.cookie = `language=${nextLanguage}; path=/; max-age=31536000; SameSite=Lax`;
-};
+    setLanguage(nextLanguage);
+    document.cookie = `language=${nextLanguage}; path=/; max-age=31536000; SameSite=Lax`;
+  };
 
   return (
     <LanguageContext.Provider
