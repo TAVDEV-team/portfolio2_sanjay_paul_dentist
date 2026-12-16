@@ -3,6 +3,7 @@ import { dictionaries, type Language } from "@/i18n/config";
 // Single source of truth for clinic details. Edit here, every page updates.
 export const site = {
   name: "Sanjoy Dental Care",
+  url: "https://www.sanjoydentalcare.com",
   doctor: "Dr. Sanjoy Paul",
   degree: "BDS (Bachelor of Dental Surgery)",
   phone: "01828761849",
