@@ -2,6 +2,17 @@
 
 export const services = [
   {
+    slug: "consultation",
+    title: "Consultation",
+    icon: "medical_information",
+    img: "/sanjoy2.jpg",
+    desc: "Dental consultation to discuss oral health concerns and treatment options.",
+    duration: "Varies",
+    desc1: "Discuss your dental concerns and possible treatment options with the dentist.",
+    desc2: "দাঁতের সমস্যা ও সম্ভাব্য চিকিৎসা নিয়ে ডেন্টিস্টের সঙ্গে পরামর্শ করুন।",
+    prices: [{ name: "Consultation fee", price: 100 }],
+  },
+  {
     slug: "extraction",
     title: "Extraction (দাঁত তোলা)",
     icon: "chip_extraction",
@@ -11,9 +22,9 @@ export const services = [
     desc1: "Safe and painless tooth removal by experienced dental surgeons.",
     desc2: "দাঁত তোলা একটি নিরাপদ প্রক্রিয়া যা অভিজ্ঞ ডাক্তাররা করে থাকেন।",
     prices: [
-      { name: "Front Tooth (সামনের দাঁত)", price: 400 },
-      { name: "Back Tooth (পিছনের দাঁত)", price: 600 },
-      { name: "Broken Tooth (ভাঙা দাঁত)", price: 600 },
+      { name: "Anterior Tooth (সামনের দাঁত)", price: "400-800" },
+      { name: "Posterior Tooth (পিছনের দাঁত)", price: "600-800" },
+      { name: "Broken Tooth (ভাঙা দাঁত)", price: "600-800" },
       { name: "Wisdom Tooth – Surgery (আক্কেল দাঁত - সার্জারি)", price: "1500-3000" },
       { name: "Milk Tooth (দুধ দাঁত)", price: 200 },
     ],
@@ -68,7 +79,7 @@ export const services = [
     desc1: "Fillings restore teeth affected by cavities and prevent further decay.",
     desc2: "ফিলিং দাঁতের ক্ষয় প্রতিরোধ করে এবং ক্ষতিগ্রস্ত অংশ পূরণ করে।",
     prices: [
-      { name: "Astrai Filling", price: 200 },
+      { name: "Temporary Filling", price: 200 },
       { name: "Silver Amalgam Alloy", price: 1000 },
       { name: "Copper Amalgam", price: 600 },
       { name: "Auto Glass Ionomer (Japan)", price: 500 },

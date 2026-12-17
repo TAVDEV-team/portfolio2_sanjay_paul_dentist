@@ -83,6 +83,16 @@ const en = {
     pricesHeading: "Prices",
   },
   catalog: {
+    consultation: {
+      title: "Dental Consultation",
+      description: "A consultation to discuss your oral health concerns and treatment options.",
+      details: [
+        "Discuss your dental concerns and possible treatment options with the dentist.",
+        "The dentist can advise you after assessing your individual needs.",
+      ],
+      duration: "Varies",
+      prices: ["Consultation fee"],
+    },
     extraction: {
       title: "Tooth Extraction",
       description: "Safe removal of damaged or infected teeth under local anesthesia.",
@@ -91,7 +101,7 @@ const en = {
         "We will explain the procedure and aftercare before treatment.",
       ],
       duration: "30–60 min",
-      prices: ["Front tooth", "Back tooth", "Broken tooth", "Wisdom tooth surgery", "Milk tooth"],
+      prices: ["Anterior tooth", "Posterior tooth", "Broken tooth", "Wisdom tooth surgery", "Milk tooth"],
     },
     scaling: {
       title: "Dental Scaling",
@@ -132,7 +142,7 @@ const en = {
       ],
       duration: "30–60 min",
       prices: [
-        "Astrai filling",
+        "Temporary filling",
         "Silver amalgam alloy",
         "Copper amalgam",
         "Auto glass ionomer (Japan)",

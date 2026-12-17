@@ -45,7 +45,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
                   ? `৳ ${price.price}`
                   : price.price === "Discuss"
                     ? t.services.consultationPrice
-                    : price.price}
+                    : `৳ ${price.price}`}
               </span>
             </li>
           ))}
